@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent Loop</title>
+    <meta
+      name="description"
+      content="Agent Loop runs Codex as a local engineering loop with a CLI-first workflow and an optional Electron desktop companion."
+    >
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Agent Loop home">
+          <img src="./assets/agent-loop-icon.png" width="32" height="32" alt="">
+          <span>Agent Loop</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#demo">Demo</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#quickstart">Quickstart</a>
+          <a href="https://github.com/yusugomori/agent-loop" target="_blank" rel="noreferrer">Source</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <p class="eyebrow">CLI-first Codex orchestration</p>
+          <h1 id="hero-title">Agent Loop</h1>
+          <p class="hero-copy">
+            Run Codex through requirements, research, planning, implementation, verification, and
+            review. Keep the terminal as the source of truth, then inspect the same run from a local
+            desktop companion.
+          </p>
+          <div class="hero-actions" aria-label="Page shortcuts">
+            <a href="#demo">Watch the demo</a>
+            <a href="#quickstart">Start from source</a>
+            <a class="github-button" href="https://github.com/yusugomori/agent-loop" target="_blank" rel="noreferrer">
+              <img class="github-icon" src="./assets/github-mark.svg" width="16" height="16" alt="">
+              <span>Source on GitHub</span>
+            </a>
+          </div>
+        </section>
+
+      <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="section-heading">
+          <p class="eyebrow">Demo</p>
+          <h2 id="demo-title">Start in the terminal. Continue in the desktop app.</h2>
+        </div>
+
+        <figure class="media-panel cli-panel">
+          <img src="./assets/agent-loop-cli-demo.gif" alt="Agent Loop CLI run demo">
+          <figcaption>
+            CLI output stays phase-centric: requirements, research, plan, implement, verify, review.
+          </figcaption>
+        </figure>
+
+        <figure class="media-panel desktop-panel" id="desktop">
+          <img src="./assets/agent-loop-gui-demo.gif" alt="Agent Loop desktop companion demo">
+          <figcaption>
+            The desktop companion follows seeded runs, shows scrolling detail, opens diffs, and
+            displays animated Miso PET state in the run list.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section workflow-section" id="workflow" aria-labelledby="workflow-title">
+        <div class="section-heading">
+          <p class="eyebrow">Workflow</p>
+          <h2 id="workflow-title">A local loop from task to reviewed diff.</h2>
+        </div>
+        <div class="workflow-diagram" aria-label="Agent Loop workflow diagram">
+          <div class="flow-node start-node">
+            <strong>Task</strong>
+            <span>CLI run or desktop New Run</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-node">
+            <strong>Requirements</strong>
+            <span>shape task and constraints</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-node">
+            <strong>Research</strong>
+            <span>read code, docs, and history</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-node">
+            <strong>Plan</strong>
+            <span>choose the path</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-node implement-node">
+            <strong>Implement</strong>
+            <span>edit scoped worktrees</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-node">
+            <strong>Verify</strong>
+            <span>run checks and retry</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-node">
+            <strong>Review</strong>
+            <span>inspect the diff</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-node done-node">
+            <strong>Ready diff</strong>
+            <span>summary, patch, local commit</span>
+          </div>
+          <div class="flow-loop">
+            <span>Verify fails or review requests changes</span>
+            <strong>→ Implement</strong>
+          </div>
+          <div class="artifact-node">
+            <strong>.agent-loop/runs/&lt;run-id&gt;</strong>
+            <span>state, events, artifacts, patches, summary</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section architecture-section" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-heading">
+          <p class="eyebrow">Architecture</p>
+          <h2 id="architecture-title">One workflow engine, two local surfaces.</h2>
+        </div>
+        <div class="architecture-diagram" aria-label="Agent Loop architecture diagram">
+          <div class="arch-row">
+            <div class="arch-node">
+              <strong>CLI surface</strong>
+              <span><code>run</code>, <code>resume</code>, <code>status</code>, <code>diff</code></span>
+            </div>
+            <div class="arch-node">
+              <strong>Desktop surface</strong>
+              <span>New Run, Resume, Diff, PET mode</span>
+            </div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <div class="arch-node arch-wide">
+            <strong>Workflow APIs</strong>
+            <span><code>runAgentLoop</code> and <code>resumeAgentLoop</code></span>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <div class="arch-row">
+            <div class="arch-node">
+              <strong>Codex app-server</strong>
+              <span>phase turns and subagents</span>
+            </div>
+            <div class="arch-node">
+              <strong>Worktrees</strong>
+              <span><code>.agent-loop/worktrees/&lt;run-id&gt;</code></span>
+            </div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <div class="arch-node arch-wide arch-store">
+            <strong>Durable run directory</strong>
+            <span><code>state.json</code>, <code>events.jsonl</code>, artifacts, patches, summary</span>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <div class="arch-row">
+            <div class="arch-node">
+              <strong>CLI read side</strong>
+              <span><code>status</code>, <code>diff</code>, <code>commit</code>, <code>clean</code></span>
+            </div>
+            <div class="arch-node">
+              <strong>Observation layer</strong>
+              <span><code>RunStore</code> and <code>FileRunObserver</code></span>
+            </div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <div class="arch-node arch-wide">
+            <strong>Electron renderer</strong>
+            <span>Runs, detail, diff, actions, and PET sprites via typed IPC</span>
+          </div>
+
+          <div class="arch-live">
+            <span>GUI-started live events</span>
+            <strong><code>InProcessRunEventHub</code> → Desktop</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section quickstart-section" id="quickstart" aria-labelledby="quickstart-title">
+        <div class="section-heading">
+          <p class="eyebrow">Quickstart</p>
+          <h2 id="quickstart-title">Run from this checkout.</h2>
+        </div>
+        <div class="command-grid">
+          <div>
+            <h3>CLI</h3>
+            <pre><code>corepack enable
+pnpm install
+pnpm build
+pnpm agent-loop run --repo . --task "Fix the failing tests and review the diff."</code></pre>
+          </div>
+          <div>
+            <h3>Desktop</h3>
+            <pre><code>pnpm app:dev
+pnpm app:build
+pnpm app:package:mac</code></pre>
+          </div>
+        </div>
+      </section>
+      </main>
+
+      <footer class="footer">
+        <img src="./assets/agent-loop-icon.png" width="24" height="24" alt="">
+        <span>Agent Loop keeps Codex runs local, inspectable, and recoverable.</span>
+      </footer>
+    </div>
+  </body>
+</html>

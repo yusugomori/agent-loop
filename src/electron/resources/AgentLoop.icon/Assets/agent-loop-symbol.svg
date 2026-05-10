@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="agent-loop-bg" x1="256" y1="112" x2="768" y2="912" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.52" stop-color="#f7f8fa" />
+      <stop offset="1" stop-color="#e7e9ee" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#agent-loop-bg)" />
+  <g fill="none" stroke="#000" stroke-linejoin="round" transform="translate(512 512) scale(1.16) translate(-512 -512)">
+    <path d="M222.6 406.7 A308 308 0 0 1 801.4 406.7" stroke-width="72" stroke-linecap="butt" />
+    <circle cx="222.6" cy="406.7" r="36" fill="#000" stroke="none" />
+    <path
+      d="M813.9 492.1 L759.4 444.8 Q732.2 421.2 766.1 408.9 L830 385.6 Q863.8 373.3 858.1 408.9 L846.8 480.1 Q841.1 515.7 813.9 492.1 Z"
+      fill="#000"
+      stroke="#000"
+      stroke-width="8"
+    />
+    <path d="M801.4 617.3 A308 308 0 0 1 222.6 617.3" stroke-width="72" stroke-linecap="butt" />
+    <circle cx="801.4" cy="617.3" r="36" fill="#000" stroke="none" />
+    <path
+      d="M210.1 531.9 L264.6 579.2 Q291.8 602.8 257.9 615.1 L194 638.4 Q160.2 650.7 165.9 615.1 L177.2 543.9 Q182.9 508.3 210.1 531.9 Z"
+      fill="#000"
+      stroke="#000"
+      stroke-width="8"
+    />
+  </g>
+  <g fill="none" stroke="#000" stroke-linejoin="round" transform="translate(512 512) scale(1.2) translate(-512 -512)">
+    <path d="M377 432 457 512 377 584" stroke-width="52" stroke-linecap="round" />
+    <path d="M541 580h104" stroke-width="56" stroke-linecap="round" />
+  </g>
+</svg>

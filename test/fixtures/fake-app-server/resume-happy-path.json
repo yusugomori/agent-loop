@@ -1,0 +1,29 @@
+{
+  "turns": [
+    {
+      "summary": "Resumed implementation.",
+      "completed_plan_items": ["P1"],
+      "changed_files": ["README.md"],
+      "acceptance_criteria_status": [
+        {
+          "id": "AC-1",
+          "status": "implemented",
+          "evidence": "README.md"
+        }
+      ],
+      "commands_run": [],
+      "known_issues": [],
+      "needs_research": false
+    },
+    {
+      "verdict": "approved",
+      "summary": "Approved after resume.",
+      "subreview_effective_count": 0,
+      "subreviews": [],
+      "blockers": [],
+      "missing_tests": [],
+      "next_instructions_for_implementer": []
+    },
+    "# Agent Loop Summary\n\nStatus: done\n\nThe fake app-server resume path completed.\n"
+  ]
+}

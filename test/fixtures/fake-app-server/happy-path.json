@@ -1,0 +1,91 @@
+{
+  "turns": [
+    {
+      "title": "Update greeting",
+      "summary": "Update the fixture greeting.",
+      "goals": ["Update the greeting"],
+      "non_goals": [],
+      "acceptance_criteria": [
+        {
+          "id": "AC-1",
+          "description": "The greeting is updated"
+        }
+      ],
+      "constraints": [],
+      "test_commands": [],
+      "risk": "low",
+      "open_questions": []
+    },
+    {
+      "subagent_effective_count": 0,
+      "subagent_roles": [],
+      "relevant_files": [
+        {
+          "path": "README.md",
+          "reason": "Contains the fixture greeting"
+        }
+      ],
+      "existing_patterns": ["Simple Markdown content"],
+      "planning_inputs": ["Update README.md only"],
+      "test_commands": [],
+      "risks": [],
+      "unknowns": []
+    },
+    {
+      "title": "Update greeting plan",
+      "overview": "Update the README greeting in one phase.",
+      "current_state": ["README.md contains the current greeting"],
+      "desired_end_state": ["README.md contains the updated greeting"],
+      "out_of_scope": [],
+      "phases": [
+        {
+          "id": "P1",
+          "title": "Update README greeting",
+          "changes_required": [
+            {
+              "file": "README.md",
+              "changes": "Update the greeting text"
+            }
+          ],
+          "automated_verification": [],
+          "manual_verification": ["Inspect README.md"],
+          "success_criteria": ["Greeting text is updated"]
+        }
+      ],
+      "risks": [],
+      "open_questions": [],
+      "markdown": "# Update greeting plan\n\n## Phase 1\n\nUpdate README.md.\n"
+    },
+    {
+      "verdict": "approved",
+      "summary": "The plan is ready to implement.",
+      "findings": [],
+      "next_action": "implement"
+    },
+    {
+      "summary": "Updated the greeting.",
+      "completed_plan_items": ["P1"],
+      "changed_files": ["README.md"],
+      "acceptance_criteria_status": [
+        {
+          "id": "AC-1",
+          "status": "implemented",
+          "evidence": "README.md"
+        }
+      ],
+      "commands_run": [],
+      "known_issues": [],
+      "needs_research": false
+    },
+    {
+      "verdict": "approved",
+      "summary": "Approved.",
+      "subreview_effective_count": 0,
+      "subreviews": [],
+      "blockers": [],
+      "missing_tests": [],
+      "next_instructions_for_implementer": []
+    },
+    "# Agent Loop Summary\n\nStatus: done\n\nThe fake app-server happy path completed.\n"
+  ]
+}

@@ -1,0 +1,55 @@
+name: Package
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  npm-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate package dry-run
+        run: pnpm prepublish:local
+
+      - name: Smoke install packed CLI
+        run: pnpm smoke:npm-install
+
+      - name: Create tarball artifact
+        run: mkdir -p artifacts/npm && npm pack --ignore-scripts --pack-destination artifacts/npm
+
+      - name: Upload tarball artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: agent-loop-npm-tarball
+          path: artifacts/npm/*.tgz
+          retention-days: 7
+          if-no-files-found: error

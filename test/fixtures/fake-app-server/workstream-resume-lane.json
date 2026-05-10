@@ -1,0 +1,59 @@
+{
+  "turns": [
+    {
+      "input_includes": "Lane Implementation workstream-1",
+      "output": {
+        "summary": "Resumed lane.",
+        "completed_plan_items": ["P1"],
+        "changed_files": ["README.md"],
+        "acceptance_criteria_status": [
+          { "id": "AC-1", "status": "implemented", "evidence": "README.md" }
+        ],
+        "commands_run": [],
+        "known_issues": [],
+        "needs_research": false
+      }
+    },
+    {
+      "input_includes": "Lane Review Normalization workstream-1",
+      "output": {
+        "verdict": "approved",
+        "summary": "Resumed lane approved.",
+        "subreview_effective_count": 0,
+        "subreviews": [],
+        "blockers": [],
+        "missing_tests": [],
+        "next_instructions_for_implementer": []
+      }
+    },
+    {
+      "input_includes": "Integration Attempt",
+      "output": {
+        "status": "integrated",
+        "summary": "Integrated resumed lane.",
+        "applied_lanes": ["workstream-1"],
+        "skipped_lanes": [],
+        "conflicts": [],
+        "changed_files": ["README.md"],
+        "commands_run": [],
+        "remaining_issues": []
+      }
+    },
+    {
+      "input_includes": "Final Review Normalization",
+      "output": {
+        "verdict": "approved",
+        "summary": "Final approved after resume.",
+        "subreview_effective_count": 0,
+        "subreviews": [],
+        "blockers": [],
+        "missing_tests": [],
+        "next_instructions_for_implementer": []
+      }
+    },
+    {
+      "input_includes": "Summary Phase",
+      "output": "# Agent Loop Summary\n\nStatus: done\n\nResumed workstream lane completed.\n"
+    }
+  ]
+}

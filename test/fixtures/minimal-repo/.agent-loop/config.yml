@@ -1,0 +1,4 @@
+app_server:
+  fake_script: ../fake-app-server/dry-run.json
+implementation:
+  lane_count: 1

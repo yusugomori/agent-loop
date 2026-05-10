@@ -1,0 +1,15 @@
+.DS_Store
+.devcontainer
+.claude/settings.local.json
+.internal
+tmp/
+.pnpm-store/
+node_modules/
+dist/
+out/
+coverage/
+.agent-loop/*
+!.agent-loop/
+!.agent-loop/config.yml.example
+!test/fixtures/minimal-repo/.agent-loop/
+!test/fixtures/minimal-repo/.agent-loop/config.yml

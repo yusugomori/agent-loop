@@ -1,0 +1,55 @@
+# Copy this file to .agent-loop/config.yml in the target repository.
+# Keep mode: default unless the run is already isolated by a trusted external sandbox.
+mode: default
+max_iterations: 3
+max_plan_revisions: 3
+sandbox:
+  network: false
+tests:
+  default_commands:
+    - npm test
+parallelism:
+  global_max_active_agents: 6
+  fail_on_cap_exceeded: true
+research:
+  subagent_count: 3
+  max_subagent_count: 4
+review:
+  subagent_count: 2
+  max_subagent_count: 3
+  target: uncommittedChanges
+  delivery: detached
+implementation:
+  lane_count: 2
+  max_lane_count: 3
+  max_lane_attempts: 2
+  max_allowed_touch_points_per_lane: 5
+integration:
+  max_fix_attempts: 1
+limits:
+  max_diff_lines: 800
+  stop_on_new_dependency: true
+  stop_on_lockfile_change: true
+  stop_on_migration: true
+  stop_on_auth_or_payment_change: true
+  stop_on_large_diff: true
+  stop_on_forbidden_path: true
+  forbidden_paths:
+    - .env
+    - .env.
+    - .npmrc
+    - .pypirc
+    - .agent-loop/
+    - .ssh/
+logging:
+  level: info
+  format: pretty
+  debug_protocol: false
+  redact: true
+otel:
+  enabled: false
+  service_name: agent-loop
+  endpoint: null
+  protocol: http/protobuf
+  logs: false
+  console: false

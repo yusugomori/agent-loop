@@ -1,0 +1,134 @@
+{
+  "turns": [
+    {
+      "input_includes": "Requirements Phase",
+      "output": {
+        "title": "Integration stop fixture",
+        "summary": "Stop at integration.",
+        "goals": ["Stop cleanly"],
+        "non_goals": [],
+        "acceptance_criteria": [{ "id": "AC-1", "description": "Stop recorded" }],
+        "constraints": [],
+        "test_commands": [],
+        "risk": "low",
+        "open_questions": []
+      }
+    },
+    {
+      "input_includes": "Research Phase",
+      "output": {
+        "subagent_effective_count": 0,
+        "subagent_roles": [],
+        "relevant_files": [{ "path": "README.md", "reason": "Fixture" }],
+        "existing_patterns": [],
+        "planning_inputs": [],
+        "test_commands": [],
+        "risks": [],
+        "unknowns": []
+      }
+    },
+    {
+      "input_includes": "Planning Phase",
+      "output": {
+        "title": "Integration stop plan",
+        "overview": "Stop at integration.",
+        "current_state": [],
+        "desired_end_state": [],
+        "out_of_scope": [],
+        "phases": [
+          {
+            "id": "P1",
+            "title": "Update",
+            "changes_required": [{ "file": "README.md", "changes": "Update" }],
+            "automated_verification": [],
+            "manual_verification": [],
+            "success_criteria": ["Done"]
+          }
+        ],
+        "risks": [],
+        "open_questions": [],
+        "markdown": "# Integration stop plan\n"
+      }
+    },
+    {
+      "input_includes": "Plan Gate Phase",
+      "output": {
+        "verdict": "approved",
+        "summary": "Approved.",
+        "findings": [],
+        "next_action": "implement"
+      }
+    },
+    {
+      "input_includes": "Lane Planning Phase",
+      "output": {
+        "mode": "workstream",
+        "lane_count": 1,
+        "lanes": [
+          {
+            "lane_id": "workstream-1",
+            "title": "Lane",
+            "summary": "Lane.",
+            "owned_files": ["README.md"],
+            "allowed_touch_points": [],
+            "dependencies": [],
+            "optional": false,
+            "acceptance_criteria_slice": ["AC-1"],
+            "verification_hints": [],
+            "conflict_risks": []
+          }
+        ]
+      }
+    },
+    {
+      "input_includes": "Lane Implementation workstream-1",
+      "output": {
+        "summary": "Lane done.",
+        "completed_plan_items": ["P1"],
+        "changed_files": ["README.md"],
+        "acceptance_criteria_status": [
+          { "id": "AC-1", "status": "implemented", "evidence": "README.md" }
+        ],
+        "commands_run": [],
+        "known_issues": [],
+        "needs_research": false
+      }
+    },
+    {
+      "input_includes": "Lane Review Normalization workstream-1",
+      "output": {
+        "verdict": "approved",
+        "summary": "Lane approved.",
+        "subreview_effective_count": 0,
+        "subreviews": [],
+        "blockers": [],
+        "missing_tests": [],
+        "next_instructions_for_implementer": []
+      }
+    },
+    {
+      "input_includes": "Integration Attempt",
+      "output": {
+        "status": "failed",
+        "summary": "Integration requires human action.",
+        "applied_lanes": [],
+        "skipped_lanes": [],
+        "conflicts": [
+          {
+            "lane_id": "workstream-1",
+            "file": "README.md",
+            "issue": "Conflict",
+            "resolution": null
+          }
+        ],
+        "changed_files": [],
+        "commands_run": [],
+        "remaining_issues": ["Conflict"]
+      }
+    },
+    {
+      "input_includes": "Summary Phase",
+      "output": "# Agent Loop Summary\n\nStatus: stopped\n\nIntegration stopped.\n"
+    }
+  ]
+}
